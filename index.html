@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sumalatha Portfolio</title>
+  <style>
+    /* General Styles */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f0f4f8;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    nav {
+      background-color: #0077b6;
+      padding: 12px 0;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin: 0 20px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 30px 20px;
+      background: #ffffff;
+    }
+
+    .home-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .home-text {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .home-image img {
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid white;
+      transition: transform 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .home-image:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 600px) {
+      .home-image img {
+        width: 150px;
+        height: 150px;
+      }
+    }
+
+    header {
+      text-align: center;
+      padding-bottom: 30px;
+    }
+
+    header h1 {
+      color: #023e8a;
+      margin-bottom: 10px;
+    }
+
+    section {
+      margin-bottom: 50px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    h2 {
+      color: #03045e;
+      margin-bottom: 15px;
+      border-left: 4px solid #00b4d8;
+      padding-left: 10px;
+    }
+
+    /* Education */
+    .education-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .education-card {
+      background-color: #edf6f9;
+      border-left: 5px solid #00b4d8;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease;
+    }
+
+    .education-card:hover {
+      transform: scale(1.02);
+    }
+
+    .education-card h3 {
+      margin-top: 0;
+      color: #0077b6;
+    }
+
+    .education-card p {
+      margin: 5px 0;
+      color: #333;
+    }
+
+    /* Projects */
+    .projects-scroll-container {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+      padding: 10px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .project-card {
+      flex: 0 0 auto;
+      width: 300px;
+      background: #f0f0f0;
+      padding: 15px;
+      border-radius: 10px;
+      scroll-snap-align: start;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: scale(1.05);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    /* Technical Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px 0;
+    }
+
+    .skill-box {
+      background-color: #eaf2ff;
+      border-left: 6px solid #4a90e2;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    /* Soft Skills */
+    .soft-skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      padding: 20px 0;
+    }
+
+    .soft-skill {
+      background-color: #fff3cd;
+      padding: 15px;
+      border-left: 6px solid #ffc107;
+      border-radius: 8px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    /* Certificates */
+    #certificates {
+      padding: 40px 20px;
+      background-color: #f8f9fa;
+      text-align: center;
+    }
+
+    .certificate-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .certificate-card {
+      background-color: #ffffff;
+      padding: 15px;
+      border-radius: 8px;
+      width: 250px;
+      max-width: 100%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      text-align: center;
+    }
+
+    .certificate-card:hover {
+      transform: scale(1.03);
+    }
+
+    .certificate-card img {
+      width: 100%;
+      height: auto;
+      max-height: 150px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .certificate-card h3 {
+      font-size: 16px;
+      margin-top: 12px;
+      color: #555;
+    }
+
+    /* Contact */
+    #contact {
+      padding: 40px 20px;
+      background-color: #f9f9f9;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin: 10px 0;
+      font-size: 18px;
+      gap: 10px;
+    }
+
+    .contact-item i {
+      font-size: 20px;
+      color: #333;
+    }
+  </style>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="container" id="home">
+    <div class="home-content">
+      <div class="home-text">
+        <header>
+          <h1>Neerukattu Sumalatha</h1>
+        </header>
+        <section>
+          <p>
+            Seeking a challenging role in software and web development where I can apply my skills in HTML, CSS, Python to contribute to innovative projects, enhance user experiences, and grow professionally within a forward-thinking organization.
+          </p>
+        </section>
+      </div>
+      <div class="home-image">
+        <img src="myphoto.jpg (2).jpeg" alt="Sumalatha's Photo" />
+      </div>
+    </div>
+  </div>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="education-container">
+      <div class="education-card">
+        <h3>Bachelor of Technology (ECE)</h3>
+        <p><strong>College:</strong> SVR Engineering College, Nandyal</p>
+        <p><strong>Duration:</strong> 2022–2026</p>
+      </div>
+      <div class="education-card">
+        <h3>Intermediate (MPC)</h3>
+        <p><strong>College:</strong> Ramalinga Reddy College, Nandyal</p>
+        <p><strong>Duration:</strong> 2020–2022</p>
+      </div>
+      <div class="education-card">
+        <h3>SSC</h3>
+        <p><strong>School:</strong> Spy Reddy School, Nandyal</p>
+        <p><strong>Year:</strong> 2019–2020</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects-scroll-container">
+      <div class="project-card">
+        <img src="mini recipe.jpg" alt="Recipe App" />
+        <h3>Mini Recipe App – UI/UX Design</h3>
+        <p>Designed a mobile app for Telangana cuisine with a clean interface and simple navigation.</p>
+      </div>
+
+      <div class="project-card">
+        <img src="ecommerce photo.jpg" alt="E-commerce Website" />
+        <h3>E-commerce Website</h3>
+        <p>Developed a responsive ecommerce website using HTML and CSS.</p>
+      </div>
+
+      <div class="project-card">
+        <img src="restaurant photo.jpg" alt="Restaurant Menu" />
+        <h3>Restaurant Menu</h3>
+        <p>Created a restaurant menu page with items and prices using web technologies.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-box">
+        <h4>Languages</h4>
+        <p>Python</p>
+      </div>
+      <div class="skill-box">
+        <h4>Web Technologies</h4>
+        <p>HTML, CSS (Basics)</p>
+      </div>
+      <div class="skill-box">
+        <h4>Frameworks</h4>
+        <p>Django (Beginner)</p>
+      </div>
+      <div class="skill-box">
+        <h4>Tools & Platforms</h4>
+        <p>Git, GitHub, VS Code</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Soft Skills</h2>
+    <div class="soft-skills-container">
+      <div class="soft-skill"><i class="fas fa-users"></i> Team Collaboration</div>
+      <div class="soft-skill"><i class="fas fa-comments"></i> Effective Communication</div>
+      <div class="soft-skill"><i class="fas fa-sync-alt"></i> Adaptability</div>
+      <div class="soft-skill"><i class="fas fa-graduation-cap"></i> Continuous Learning</div>
+    </div>
+  </section>
+
+  <section id="certificates">
+    <h2>Certificates</h2>
+    <div class="certificate-container">
+      <div class="certificate-card">
+        <img src="eduskills certificate photo.jpg" alt="EDU Skills Certificate">
+        <h3>EDU Skills – Python Full Stack (2025)</h3>
+      </div>
+      <div class="certificate-card">
+        <img src="infosys spring board certificate.jpg" alt="Infosys Python Certificate">
+        <h3>Infosys Springboard – Introduction to Python</h3>
+      </div>
+      <div class="certificate-card">
+        <img src="transducer certificate.jpg" alt="Transducer Certificate">
+        <h3>Transducer for Instrumentation</h3>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-item">
+      <i class="fas fa-envelope"></i>
+      <span>neerukattusuma567@gmail.com</span>
+    </div>
+    <div class="contact-item">
+      <i class="fas fa-phone"></i>
+      <span>+91 62811 24674</span>
+    </div>
+    <div class="contact-item">
+      <i class="fab fa-linkedin"></i>
+      <a href="https://www.linkedin.com/in/sumalatha-neerukattu-a020a8344" target="_blank">LinkedIn Profile</a>
+    </div>
+    <div class="contact-item">
+      <i class="fab fa-github"></i>
+      <a href="https://github.com/sumalatha-bot/suma" target="_blank">GitHub Repository</a>
+    </div>
+  </section>
+</body>
+</html>
